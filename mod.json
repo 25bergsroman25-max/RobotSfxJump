@@ -6,10 +6,10 @@
     "android": "2.2091",
     "ios": "2.2091"
   },
-  "id": "com.yourname.robotjumpsfx",
+  "id": "Amogus7893.robotjumpsfx",
   "name": "Robot Jump SFX",
   "version": "1.0.0",
-  "developer": "YourName",
+  "developer": "Amogus7893",
   "description": "Plays custom sounds on low/mid/high robot jumps with adjustable delay.",
   "repository": "https://github.com/yourname/robot-jump-sfx",
   "issues": {
