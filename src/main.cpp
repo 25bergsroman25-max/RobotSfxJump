@@ -67,8 +67,7 @@ class $modify(MyRobotJump, PlayerObject) {
         auto configDir = Mod::get()->getConfigDir();
         auto fullPath = configDir / filename;
 
-        auto existsResult = asp::fs::exists(fullPath);
-        if (!existsResult || !existsResult.unwrap()) {
+        if (!fullPath.exists()) {
             log::warn("Robot Jump SFX: file not found: {}", fullPath.string());
             return;
         }
