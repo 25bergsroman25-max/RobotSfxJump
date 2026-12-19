@@ -1,0 +1,66 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "com.yourname.robotjumpsfx",
+  "name": "Robot Jump SFX",
+  "version": "1.0.0",
+  "developer": "YourName",
+  "description": "Plays custom sounds on low/mid/high robot jumps with adjustable delay.",
+  "repository": "https://github.com/yourname/robot-jump-sfx",
+  "issues": {
+    "url": "https://github.com/yourname/robot-jump-sfx/issues"
+  },
+  "settings": {
+    "low-jump-sfx": {
+      "type": "string",
+      "name": "Low Jump Sound",
+      "description": "Filename in mod config folder (e.g. low_jump.ogg)",
+      "default": "low_jump.ogg"
+    },
+    "low-jump-delay": {
+      "type": "float",
+      "name": "Low Jump Delay (ms)",
+      "default": 0,
+      "min": 0,
+      "max": 2000
+    },
+    "mid-jump-sfx": {
+      "type": "string",
+      "name": "Mid Jump Sound",
+      "description": "Filename in mod config folder (e.g. mid_jump.ogg)",
+      "default": "mid_jump.ogg"
+    },
+    "mid-jump-delay": {
+      "type": "float",
+      "name": "Mid Jump Delay (ms)",
+      "default": 0,
+      "min": 0,
+      "max": 2000
+    },
+    "high-jump-sfx": {
+      "type": "string",
+      "name": "High Jump Sound",
+      "description": "Filename in mod config folder (e.g. high_jump.ogg)",
+      "default": "high_jump.ogg"
+    },
+    "high-jump-delay": {
+      "type": "float",
+      "name": "High Jump Delay (ms)",
+      "default": 0,
+      "min": 0,
+      "max": 2000
+    }
+  },
+  "resources": {
+    "files": [
+      "resources/*.ogg",
+      "resources/*.mp3",
+      "resources/*.wav"
+    ]
+  }
+}
