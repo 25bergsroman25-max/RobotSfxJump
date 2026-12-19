@@ -6,36 +6,40 @@
 using namespace geode::prelude;
 
 class $modify(MyRobotJump, PlayerObject) {
-    float m_maxRobotYVel = 0.0f;
-    bool m_isRobotJumping = false;
+    struct Fields {
+        float m_maxRobotYVel = 0.0f;
+        bool m_isRobotJumping = false;
+        std::string m_pendingSfx;
+        float m_pendingDelay = 0.0f;
+        bool m_hasPendingSfx = false;
+    };
 
     void update(float dt) {
         PlayerObject::update(dt);
 
         if (!this->m_isRobot) {
-            m_isRobotJumping = false;
-            m_maxRobotYVel = 0.0f;
+            m_fields->m_isRobotJumping = false;
+            m_fields->m_maxRobotYVel = 0.0f;
             return;
         }
 
         if (!this->m_isOnGround) {
-            if (!m_isRobotJumping) {
-                m_isRobotJumping = true;
-                m_maxRobotYVel = 0.0f;
+            if (!m_fields->m_isRobotJumping) {
+                m_fields->m_isRobotJumping = true;
+                m_fields->m_maxRobotYVel = 0.0f;
             }
-            if (this->m_yVelocity > m_maxRobotYVel) {
-                m_maxRobotYVel = this->m_yVelocity;
+            if (this->m_yVelocity > m_fields->m_maxRobotYVel) {
+                m_fields->m_maxRobotYVel = this->m_yVelocity;
             }
         } else {
-            if (m_isRobotJumping) {
-                m_isRobotJumping = false;
-                classifyAndPlay(m_maxRobotYVel);
+            if (m_fields->m_isRobotJumping) {
+                m_fields->m_isRobotJumping = false;
+                classifyAndPlay(m_fields->m_maxRobotYVel);
             }
         }
     }
 
     void classifyAndPlay(float maxVel) {
-        // Пороги требуют калибровки в игре
         float lowThreshold = 5.4f;
         float highThreshold = 5.6f;
 
@@ -63,17 +67,27 @@ class $modify(MyRobotJump, PlayerObject) {
         auto configDir = Mod::get()->getConfigDir();
         auto fullPath = configDir / filename;
 
-        // Geode 6.0 использует asp::fs вместо std::filesystem
         auto existsResult = asp::fs::exists(fullPath);
-        if (!existsResult) {
-            return; // файл не существует, пропускаем
+        if (!existsResult || !existsResult.unwrap()) {
+            log::warn("Robot Jump SFX: file not found: {}", fullPath.string());
+            return;
         }
 
         if (delayMs <= 0.0f) {
             FMODAudioEngine::sharedEngine()->playEffect(fullPath.string());
         } else {
-            // Отложенное воспроизведение: требуется сохранить путь и использовать scheduleOnce
-            // Здесь нужна дополнительная логика для обратного вызова
+            m_fields->m_pendingSfx = fullPath.string();
+            m_fields->m_pendingDelay = delayMs / 1000.0f;
+            m_fields->m_hasPendingSfx = true;
+            this->scheduleOnce(schedule_selector(MyRobotJump::playPendingSfx), m_fields->m_pendingDelay);
+        }
+    }
+
+    void playPendingSfx(float dt) {
+        if (m_fields->m_hasPendingSfx && !m_fields->m_pendingSfx.empty()) {
+            FMODAudioEngine::sharedEngine()->playEffect(m_fields->m_pendingSfx);
+            m_fields->m_hasPendingSfx = false;
+            m_fields->m_pendingSfx.clear();
         }
     }
 };
