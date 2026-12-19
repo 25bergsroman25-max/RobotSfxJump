@@ -1,8 +1,19 @@
 cmake_minimum_required(VERSION 3.21)
-project(RobotJumpSFX)
+project(RobotSfxJump)
 
-include(${GEODE_SDK}/cmake/Geode.cmake)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_geode_mod(RobotJumpSFX
+if (NOT DEFINED ENV{GEODE_SDK})
+    message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable")
+else()
+    message(STATUS "Found Geode: $ENV{GEODE_SDK}")
+endif()
+
+add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
+
+add_library(${PROJECT_NAME} SHARED
     src/main.cpp
 )
+
+setup_geode_mod(${PROJECT_NAME})
